@@ -6,8 +6,8 @@ import { connectDb } from "./config/db";
 async function main() {
   await connectDb();
 
-  const server = app.listen(env.PORT, () => {
-    console.log(`API listening on :${env.PORT} (${env.NODE_ENV})`);
+    const server = app.listen(env.PORT, env.HOST, () => {
+    console.log(`API listening on ${env.HOST}:${env.PORT} (${env.NODE_ENV})`);
   });
 
   const shutdown = () => {
